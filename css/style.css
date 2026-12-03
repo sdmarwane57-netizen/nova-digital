@@ -1,0 +1,74 @@
+/* ==========================================
+   1. VARIABLES : les réglages du site
+   ========================================== */
+:root {
+  /* Couleurs */
+  --couleur-fond: #0B0F1A;
+  --couleur-surface: #121829;
+  --couleur-texte: #E6E9F2;
+  --couleur-texte-doux: #9AA3B8;
+  --couleur-accent: #8B5CF6;
+  --couleur-accent-2: #8B5CF6;
+
+  /* Polices */
+  --police-titres: "Space Grotesk", sans-serif;
+  --police-texte: "Inter", sans-serif;
+
+  /* Espacements */
+  --espace-section: 100px;
+}
+
+/* ==========================================
+   2. REMISE À ZÉRO
+   ========================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* défilement fluide */
+}
+
+/* ==========================================
+   3. STYLES DE BASE
+   ========================================== */
+body {
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-family: var(--police-texte);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--police-titres);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 48px;
+}
+
+h2 {
+  font-size: 36px;
+  margin-bottom: 24px;
+}
+
+p {
+  color: var(--couleur-texte-doux);
+}
+
+a {
+  color: var(--couleur-accent);
+  text-decoration: none; /* enlève le soulignement */
+}
+
+ul {
+  list-style: none; /* enlève les puces */
+}
+
+section {
+  padding: var(--espace-section) 24px;
+}
