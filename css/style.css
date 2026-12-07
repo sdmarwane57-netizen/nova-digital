@@ -29,6 +29,7 @@
 
 html {
   scroll-behavior: smooth; /* défilement fluide */
+  scroll-padding-top: 72px; /* l'en-tête collé ne cache pas les titres */
 }
 
 /* ==========================================
@@ -71,4 +72,76 @@ ul {
 
 section {
   padding: var(--espace-section) 24px;
+}
+
+/* ==========================================
+   4. CONTENEUR : centre le contenu
+   ========================================== */
+.container {
+  max-width: 1200px;  /* largeur maximale */
+  margin: 0 auto;     /* centre la boîte */
+  padding: 0 24px;
+}
+
+/* ==========================================
+   5. EN-TÊTE ET NAVIGATION
+   ========================================== */
+.header {
+  position: sticky;   /* reste collé en haut */
+  top: 0;
+  z-index: 100;       /* passe au-dessus du reste */
+  background-color: rgba(11, 15, 26, 0.8);  /* fond semi-transparent */
+  backdrop-filter: blur(12px);              /* floute ce qui passe dessous */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.header-contenu {
+  display: flex;
+  justify-content: space-between; /* logo à gauche, menu à droite */
+  align-items: center;            /* centrés verticalement */
+  height: 72px;
+}
+
+.logo {
+  font-family: var(--police-titres);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--couleur-texte);
+}
+
+.logo span {
+  background: linear-gradient(90deg, var(--couleur-accent), var(--couleur-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;  /* laisse voir le dégradé à travers le texte */
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 32px;           /* espace entre les liens */
+}
+
+.menu a {
+  color: var(--couleur-texte-doux);
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 0.3s;  /* changement de couleur en douceur */
+}
+
+.menu a:hover {
+  color: var(--couleur-texte);
+}
+
+.menu .menu-bouton {
+  color: var(--couleur-accent);
+  padding: 10px 20px;
+  border: 1px solid var(--couleur-accent);
+  border-radius: 8px;  /* coins arrondis */
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.menu .menu-bouton:hover {
+  background-color: var(--couleur-accent);
+  color: var(--couleur-fond);
 }
