@@ -248,14 +248,16 @@
           </ul>
         </div>
 
-        <form class="formulaire" method="post">
+        <form class="formulaire" method="post" novalidate>
           <div class="champ">
             <label for="nom">Nom</label>
             <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+            <p class="champ-erreur" aria-live="polite"></p>
           </div>
           <div class="champ">
             <label for="email">Email</label>
             <input type="email" id="email" name="email" placeholder="vous@exemple.fr" required>
+            <p class="champ-erreur" aria-live="polite"></p>
           </div>
           <div class="champ">
             <label for="sujet">Sujet</label>
@@ -264,8 +266,10 @@
           <div class="champ">
             <label for="message">Message</label>
             <textarea id="message" name="message" placeholder="Parlez-nous de votre projet…" required></textarea>
+            <p class="champ-erreur" aria-live="polite"></p>
           </div>
           <button type="submit" class="bouton bouton-principal">Envoyer le message</button>
+          <p class="formulaire-succes" hidden>✅ Merci ! Votre message a bien été pris en compte. Nous vous répondrons sous 24 heures.</p>
         </form>
 
       </div>

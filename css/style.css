@@ -585,6 +585,55 @@ section {
   font-size: 14px;
 }
 
+/* Erreurs et succès du formulaire */
+.champ-erreur {
+  color: #F87171;            /* rouge doux */
+  font-size: 14px;
+}
+
+.champ-erreur:empty {
+  display: none;             /* cachée tant qu'il n'y a pas d'erreur */
+}
+
+.champ .champ-invalide {
+  border-color: #F87171;
+}
+
+.formulaire-succes {
+  color: var(--couleur-texte);
+  background-color: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+/* ==========================================
+   ANIMATIONS AU DÉFILEMENT
+   ========================================== */
+.apparition {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.apparition.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Si la personne a demandé à réduire les animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .apparition {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* ==========================================
    16. BOUTON BURGER (caché sur ordinateur)
    ========================================== */
