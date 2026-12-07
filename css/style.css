@@ -66,6 +66,14 @@ a {
   text-decoration: none; /* enlève le soulignement */
 }
 
+/* Repère visible pour la navigation au clavier (touche Tab) */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--couleur-accent-2);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
 ul {
   list-style: none; /* enlève les puces */
 }
@@ -108,13 +116,6 @@ section {
   font-size: 24px;
   font-weight: 700;
   color: var(--couleur-texte);
-}
-
-.logo span {
-  background: linear-gradient(90deg, var(--couleur-accent), var(--couleur-accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;  /* laisse voir le dégradé à travers le texte */
 }
 
 .menu {
