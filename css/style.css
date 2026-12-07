@@ -145,3 +145,83 @@ section {
   background-color: var(--couleur-accent);
   color: var(--couleur-fond);
 }
+
+/* ==========================================
+   6. BOUTONS (réutilisables partout)
+   ========================================== */
+.bouton {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s, border-color 0.3s;
+}
+
+.bouton-principal {
+  background: linear-gradient(90deg, var(--couleur-accent), var(--couleur-accent-2));
+  color: var(--couleur-fond);
+}
+
+.bouton-principal:hover {
+  transform: translateY(-2px);                       /* monte de 2px */
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);   /* halo violet */
+}
+
+.bouton-secondaire {
+  color: var(--couleur-texte);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.bouton-secondaire:hover {
+  border-color: var(--couleur-texte);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Texte en dégradé (réutilisable) */
+.texte-degrade {
+  background: linear-gradient(90deg, var(--couleur-accent), var(--couleur-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ==========================================
+   7. SECTION ACCUEIL (HERO)
+   ========================================== */
+.hero {
+  min-height: calc(100vh - 72px);  /* hauteur de l'écran moins l'en-tête */
+  display: flex;
+  align-items: center;             /* contenu centré verticalement */
+  padding: 0;                      /* le .container gère déjà les côtés */
+  background:
+    radial-gradient(circle at 15% 30%, rgba(139, 92, 246, 0.25), transparent 50%),
+    radial-gradient(circle at 85% 75%, rgba(34, 211, 238, 0.15), transparent 50%);
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;            /* forme de pilule */
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.hero-titre {
+  font-size: clamp(40px, 6vw, 72px);  /* s'adapte à l'écran */
+  max-width: 800px;
+  margin-bottom: 24px;
+}
+
+.hero-texte {
+  font-size: 20px;
+  max-width: 560px;
+  margin-bottom: 40px;
+}
+
+.hero-boutons {
+  display: flex;
+  flex-wrap: wrap;   /* passe à la ligne si pas assez de place */
+  gap: 16px;
+}
