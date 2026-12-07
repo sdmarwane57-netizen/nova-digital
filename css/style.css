@@ -71,13 +71,14 @@ ul {
 }
 
 section {
-  padding: var(--espace-section) 24px;
+  padding: var(--espace-section) 0;   /* les côtés sont gérés par .container */
 }
 
 /* ==========================================
    4. CONTENEUR : centre le contenu
    ========================================== */
 .container {
+  width: 100%;        /* prend toute la largeur disponible, même dans un flex */
   max-width: 1200px;  /* largeur maximale */
   margin: 0 auto;     /* centre la boîte */
   padding: 0 24px;
@@ -224,4 +225,61 @@ section {
   display: flex;
   flex-wrap: wrap;   /* passe à la ligne si pas assez de place */
   gap: 16px;
+}
+
+/* ==========================================
+   8. TITRES DE SECTION (réutilisables)
+   ========================================== */
+.section-surtitre {
+  color: var(--couleur-accent-2);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;  /* MAJUSCULES automatiques */
+  letter-spacing: 2px;        /* lettres plus espacées */
+  margin-bottom: 12px;
+}
+
+.section-intro {
+  font-size: 18px;
+  max-width: 560px;
+  margin-bottom: 48px;
+}
+
+/* ==========================================
+   9. SERVICES : grille de cartes
+   ========================================== */
+.services-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.carte {
+  background-color: var(--couleur-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 32px;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.carte:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.5);
+}
+
+.carte-icone {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;   /* icône centrée dans son carré */
+  font-size: 28px;
+  border-radius: 12px;
+  background-color: rgba(139, 92, 246, 0.12);
+  margin-bottom: 20px;
+}
+
+.carte h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
 }
