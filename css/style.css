@@ -250,7 +250,7 @@ section {
    ========================================== */
 .services-grille {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 24px;
 }
 
@@ -298,7 +298,7 @@ section {
    ========================================== */
 .a-propos-grille {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 64px;
   align-items: center;   /* les 2 colonnes centrées en hauteur */
 }
@@ -354,7 +354,7 @@ section {
 .projets-grille,
 .temoignages-grille {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 24px;
 }
 
@@ -463,7 +463,7 @@ section {
    ========================================== */
 .contact-grille {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 64px;
   align-items: start;
 }
@@ -583,4 +583,120 @@ section {
 
 .footer-copyright {
   font-size: 14px;
+}
+
+/* ==========================================
+   16. BOUTON BURGER (caché sur ordinateur)
+   ========================================== */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.burger span {
+  display: block;
+  height: 2px;
+  background-color: var(--couleur-texte);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* ==========================================
+   17. RESPONSIVE : tablettes et mobiles
+   ========================================== */
+@media (max-width: 900px) {
+
+  /* Espacements et tailles réduits */
+  :root {
+    --espace-section: 64px;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  .hero-texte {
+    font-size: 18px;
+  }
+
+  .chiffre-nombre {
+    font-size: 36px;
+  }
+
+  .a-propos-grille,
+  .contact-grille {
+    gap: 40px;
+  }
+
+  .formulaire,
+  .temoignage {
+    padding: 24px;
+  }
+
+  /* Le burger apparaît */
+  .burger {
+    display: flex;
+  }
+
+  /* Le menu devient un panneau caché sous l'en-tête */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;              /* juste sous l'en-tête */
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 24px 24px;
+    background-color: rgba(11, 15, 26, 0.97);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Quand le JavaScript ajoutera la classe "menu-ouvert" */
+  .menu.menu-ouvert {
+    display: flex;
+  }
+
+  .menu a {
+    display: block;
+    padding: 14px 0;
+    font-size: 17px;
+  }
+
+  .menu .menu-bouton {
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  /* Animation du burger ☰ → ✕ */
+  .burger.actif span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .burger.actif span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .burger.actif span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Pied de page centré */
+  .footer-contenu {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-liens {
+    justify-content: center;
+  }
 }
