@@ -210,16 +210,75 @@
     </section>
 
     <section id="contact">
-      <div class="container">
-        <h2>Contactez-nous</h2>
+      <div class="container contact-grille">
+
+        <div>
+          <p class="section-surtitre">Contact</p>
+          <h2>Parlons de votre projet</h2>
+          <p class="section-intro">Une idée, une question ? Écrivez-nous, nous vous répondons sous 24 heures.</p>
+
+          <ul class="contact-infos">
+            <li>
+              <span class="carte-icone">📍</span>
+              <div>
+                <p class="contact-label">Adresse</p>
+                <p class="contact-valeur">Freyming-Merlebach, Moselle</p>
+              </div>
+            </li>
+            <li>
+              <span class="carte-icone">✉️</span>
+              <div>
+                <p class="contact-label">Email</p>
+                <p class="contact-valeur">contact@nova-digital.fr</p>
+              </div>
+            </li>
+            <li>
+              <span class="carte-icone">📞</span>
+              <div>
+                <p class="contact-label">Téléphone</p>
+                <p class="contact-valeur">03 87 00 00 00</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <form class="formulaire" method="post">
+          <div class="champ">
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+          </div>
+          <div class="champ">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="vous@exemple.fr" required>
+          </div>
+          <div class="champ">
+            <label for="sujet">Sujet</label>
+            <input type="text" id="sujet" name="sujet" placeholder="Création de site, design…">
+          </div>
+          <div class="champ">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Parlez-nous de votre projet…" required></textarea>
+          </div>
+          <button type="submit" class="bouton bouton-principal">Envoyer le message</button>
+        </form>
+
       </div>
     </section>
 
   </main>
 
   <!-- PIED DE PAGE -->
-  <footer>
-    <p>&copy; 2026 Nova Digital. Tous droits réservés.</p>
+  <footer class="footer">
+    <div class="container footer-contenu">
+      <a href="#accueil" class="logo">Nova<span>Digital</span></a>
+      <ul class="footer-liens">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#a-propos">À propos</a></li>
+        <li><a href="#realisations">Réalisations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <p class="footer-copyright">&copy; 2026 Nova Digital. Tous droits réservés.</p>
+    </div>
   </footer>
 
   <script src="js/main.js"></script>

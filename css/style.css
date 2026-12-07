@@ -457,3 +457,130 @@ section {
 .auteur-role {
   font-size: 14px;
 }
+
+/* ==========================================
+   14. CONTACT
+   ========================================== */
+.contact-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 64px;
+  align-items: start;
+}
+
+.contact-infos li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.contact-infos .carte-icone {
+  margin-bottom: 0;   /* annule la marge prévue pour les cartes */
+  flex-shrink: 0;     /* l'icône ne rétrécit jamais */
+}
+
+.contact-label {
+  font-size: 14px;
+}
+
+.contact-valeur {
+  color: var(--couleur-texte);
+  font-weight: 600;
+}
+
+/* Le formulaire */
+.formulaire {
+  background-color: var(--couleur-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;   /* le label au-dessus du champ */
+  gap: 8px;
+}
+
+.champ label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.champ input,
+.champ textarea {
+  font-family: inherit;     /* même police que le reste du site */
+  font-size: 16px;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-fond);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 12px 16px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.champ textarea {
+  min-height: 140px;
+  resize: vertical;         /* agrandissable seulement en hauteur */
+}
+
+.champ input::placeholder,
+.champ textarea::placeholder {
+  color: var(--couleur-texte-doux);
+  opacity: 0.6;
+}
+
+/* Quand on clique dans un champ */
+.champ input:focus,
+.champ textarea:focus {
+  outline: none;
+  border-color: var(--couleur-accent);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);   /* halo violet */
+}
+
+.formulaire button {
+  border: none;
+  cursor: pointer;          /* curseur en forme de main */
+  font-family: inherit;
+  font-size: 16px;
+}
+
+/* ==========================================
+   15. PIED DE PAGE
+   ========================================== */
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 40px 0;
+}
+
+.footer-contenu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.footer-liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-liens a {
+  color: var(--couleur-texte-doux);
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.footer-liens a:hover {
+  color: var(--couleur-texte);
+}
+
+.footer-copyright {
+  font-size: 14px;
+}
