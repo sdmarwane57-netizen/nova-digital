@@ -283,3 +283,67 @@ section {
   font-size: 20px;
   margin-bottom: 12px;
 }
+
+/* ==========================================
+   10. SECTION ALTERNÉE (fond plus clair)
+   ========================================== */
+.section-alternee {
+  background-color: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================
+   11. À PROPOS
+   ========================================== */
+.a-propos-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 64px;
+  align-items: center;   /* les 2 colonnes centrées en hauteur */
+}
+
+.a-propos-description {
+  font-size: 18px;
+  margin-bottom: 32px;
+}
+
+.a-propos-liste li {
+  color: var(--couleur-texte);
+  margin-bottom: 12px;
+}
+
+.coche {
+  color: var(--couleur-accent-2);
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+/* Les chiffres clés */
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   /* toujours 2 colonnes */
+  gap: 24px;
+}
+
+.chiffre {
+  background-color: var(--couleur-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.chiffre-nombre {
+  display: block;   /* passe à la ligne, au-dessus du texte */
+  font-family: var(--police-titres);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.chiffre-label {
+  color: var(--couleur-texte-doux);
+  font-size: 15px;
+}
