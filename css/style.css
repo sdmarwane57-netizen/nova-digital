@@ -92,6 +92,23 @@ section {
   padding: 0 24px;
 }
 
+/* Lien d'évitement : caché hors de l'écran, il apparaît avec la touche Tab */
+.lien-evitement {
+  position: absolute;
+  top: -100px;              /* hors de l'écran */
+  left: 16px;
+  z-index: 200;             /* au-dessus de l'en-tête */
+  padding: 12px 20px;
+  border-radius: 8px;
+  background-color: var(--couleur-accent);
+  color: var(--couleur-fond);
+  font-weight: 600;
+}
+
+.lien-evitement:focus {
+  top: 16px;                /* il descend dans l'écran */
+}
+
 /* Bande « site de démonstration » tout en haut */
 .bandeau-demo {
   padding: 8px 24px;
@@ -201,7 +218,8 @@ section {
    7. SECTION ACCUEIL (HERO)
    ========================================== */
 .hero {
-  min-height: calc(100vh - 72px);  /* hauteur de l'écran moins l'en-tête */
+  min-height: calc(100vh - 72px);  /* hauteur de l'écran moins l'en-tête (secours) */
+  min-height: calc(100svh - 72px); /* svh : tient compte de la barre d'adresse mobile */
   display: flex;
   align-items: center;             /* contenu centré verticalement */
   padding: 0;                      /* le .container gère déjà les côtés */

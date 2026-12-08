@@ -16,6 +16,9 @@
 </head>
 <body>
 
+  <!-- Lien d'évitement : visible seulement au clavier (touche Tab) -->
+  <a href="#contenu" class="lien-evitement">Aller au contenu</a>
+
   <!-- BANDE D'INFORMATION : le site est une démonstration -->
   <p class="bandeau-demo">
     Site de démonstration : Nova Digital est une agence fictive.
@@ -45,7 +48,7 @@
   </header>
 
   <!-- CONTENU PRINCIPAL -->
-  <main>
+  <main id="contenu">
 
     <section id="accueil" class="hero">
       <div class="container">
@@ -187,7 +190,7 @@
 
         <div class="temoignages-grille">
           <article class="temoignage">
-            <div class="etoiles" aria-label="Note : 5 étoiles sur 5">★★★★★</div>
+            <div class="etoiles" role="img" aria-label="Note : 5 étoiles sur 5">★★★★★</div>
             <blockquote>« Nova Digital a transformé notre présence en ligne. Nos ventes ont doublé en six mois ! »</blockquote>
             <div class="auteur">
               <div class="auteur-avatar">SL</div>
@@ -198,7 +201,7 @@
             </div>
           </article>
           <article class="temoignage">
-            <div class="etoiles" aria-label="Note : 5 étoiles sur 5">★★★★★</div>
+            <div class="etoiles" role="img" aria-label="Note : 5 étoiles sur 5">★★★★★</div>
             <blockquote>« Une équipe à l'écoute, qui a parfaitement compris nos besoins. Notre application est un vrai succès. »</blockquote>
             <div class="auteur">
               <div class="auteur-avatar">TM</div>
@@ -209,7 +212,7 @@
             </div>
           </article>
           <article class="temoignage">
-            <div class="etoiles" aria-label="Note : 5 étoiles sur 5">★★★★★</div>
+            <div class="etoiles" role="img" aria-label="Note : 5 étoiles sur 5">★★★★★</div>
             <blockquote>« Réactifs, créatifs et toujours disponibles. Je recommande Nova Digital les yeux fermés. »</blockquote>
             <div class="auteur">
               <div class="auteur-avatar">CM</div>

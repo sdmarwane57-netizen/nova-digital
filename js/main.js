@@ -45,9 +45,20 @@ liensMenu.forEach(function (lien) {
   lien.addEventListener("click", fermerMenu);
 });
 
-// 6. Touche Échap : on ferme le menu
+// 6. Touche Échap : on ferme le menu et on remet le focus sur le burger
 document.addEventListener("keydown", function (evenement) {
-  if (evenement.key === "Escape") {
+  if (evenement.key === "Escape" && menu.classList.contains("menu-ouvert")) {
+    fermerMenu();
+    burger.focus();   // la personne au clavier retrouve sa position
+  }
+});
+
+// 7. Clic en dehors de l'en-tête : on ferme le menu
+document.addEventListener("click", function (evenement) {
+  // closest() cherche si l'élément cliqué est à l'intérieur de l'en-tête
+  const clicDansEnTete = evenement.target.closest(".header");
+
+  if (menu.classList.contains("menu-ouvert") && !clicDansEnTete) {
     fermerMenu();
   }
 });
