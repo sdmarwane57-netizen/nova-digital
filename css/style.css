@@ -92,6 +92,16 @@ section {
   padding: 0 24px;
 }
 
+/* Bande « site de démonstration » tout en haut */
+.bandeau-demo {
+  padding: 8px 24px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--couleur-texte);
+  background-color: rgba(139, 92, 246, 0.15);  /* violet très léger */
+  border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+}
+
 /* ==========================================
    5. EN-TÊTE ET NAVIGATION
    ========================================== */
@@ -488,6 +498,15 @@ section {
 .contact-valeur {
   color: var(--couleur-texte);
   font-weight: 600;
+}
+
+/* Quand la valeur est un lien (email) */
+a.contact-valeur {
+  transition: color 0.3s;
+}
+
+a.contact-valeur:hover {
+  color: var(--couleur-accent-2);
 }
 
 /* Le formulaire */

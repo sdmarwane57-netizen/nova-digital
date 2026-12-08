@@ -16,6 +16,12 @@
 </head>
 <body>
 
+  <!-- BANDE D'INFORMATION : le site est une démonstration -->
+  <p class="bandeau-demo">
+    Site de démonstration : Nova Digital est une agence fictive.
+    Les projets, avis et coordonnées sont inventés.
+  </p>
+
   <!-- EN-TÊTE : logo + menu -->
   <header class="header">
     <div class="container header-contenu">
@@ -237,7 +243,7 @@
               <span class="carte-icone" aria-hidden="true">✉️</span>
               <div>
                 <p class="contact-label">Email</p>
-                <p class="contact-valeur">contact@nova-digital.fr</p>
+                <a href="mailto:contact@nova-digital.example" class="contact-valeur">contact@nova-digital.example</a>
               </div>
             </li>
             <li>
@@ -271,7 +277,7 @@
             <p class="champ-erreur" aria-live="polite"></p>
           </div>
           <button type="submit" class="bouton bouton-principal">Envoyer le message</button>
-          <p class="formulaire-succes" hidden>✅ Merci ! Votre message a bien été pris en compte. Nous vous répondrons sous 24 heures.</p>
+          <p class="formulaire-succes" role="status" hidden>✅ Formulaire valide ! Ceci est une démo : aucun message n'est réellement envoyé.</p>
         </form>
 
       </div>
