@@ -87,9 +87,16 @@ function effacerErreur(champ) {
   champ.removeAttribute("aria-invalid");
 }
 
-// Vérifie (simplement) qu'un email ressemble à un email
+// Vérifie qu'un email ressemble à un email, avec une « expression régulière » :
+//   ^          début du texte
+//   [^\s@]+    un ou plusieurs caractères qui ne sont ni un espace ni un @
+//   @          puis un @
+//   [^\s@]+    puis encore des caractères (le nom de domaine, ex. : gmail)
+//   \.         puis un point
+//   [^\s@]+    puis l'extension (ex. : com, fr)
+//   $          fin du texte
 function emailValide(email) {
-  return email.includes("@") && email.includes(".");
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
 // Quand on clique sur "Envoyer"

@@ -1,4 +1,19 @@
 /* ==========================================
+   SOMMAIRE (dans l'ordre de la page)
+    0. Polices               10. Accueil (hero)
+    1. Variables             11. Services
+    2. Remise à zéro         12. Section alternée
+    3. Styles de base        13. À propos
+    4. Conteneur             14. Réalisations
+    5. Lien d'évitement      15. Témoignages
+       et bande démo         16. Contact et formulaire
+    6. En-tête et menu       17. Pied de page
+    7. Boutons               18. Animations
+    8. Blocs (style commun)  19. Responsive
+    9. Titres de section
+   ========================================== */
+
+/* ==========================================
    0. POLICES : hébergées dans le projet (dossier fonts/)
    ========================================== */
 /* Polices « variables » : un seul fichier contient plusieurs graisses */
@@ -29,12 +44,16 @@
   --couleur-texte-doux: #9AA3B8;
   --couleur-accent: #8B5CF6;
   --couleur-accent-2: #22D3EE;
+  --couleur-erreur: #F87171;                  /* rouge doux des erreurs */
+  --bordure: rgba(255, 255, 255, 0.08);       /* bordure blanche très discrète */
 
   /* Polices */
   --police-titres: "Space Grotesk", sans-serif;
   --police-texte: "Inter", sans-serif;
 
-  /* Espacements */
+  /* Tailles et espacements */
+  --hauteur-header: 72px;
+  --arrondi: 16px;                            /* coins arrondis des blocs */
   --espace-section: 100px;
 }
 
@@ -48,8 +67,8 @@
 }
 
 html {
-  scroll-behavior: smooth; /* défilement fluide */
-  scroll-padding-top: 72px; /* l'en-tête collé ne cache pas les titres */
+  scroll-behavior: smooth;                     /* défilement fluide */
+  scroll-padding-top: var(--hauteur-header);   /* l'en-tête collé ne cache pas les titres */
 }
 
 /* ==========================================
@@ -66,10 +85,6 @@ body {
 h1, h2, h3 {
   font-family: var(--police-titres);
   line-height: 1.2;
-}
-
-h1 {
-  font-size: 48px;
 }
 
 h2 {
@@ -112,6 +127,9 @@ section {
   padding: 0 24px;
 }
 
+/* ==========================================
+   5. LIEN D'ÉVITEMENT ET BANDE DÉMO
+   ========================================== */
 /* Lien d'évitement : caché hors de l'écran, il apparaît avec la touche Tab */
 .lien-evitement {
   position: absolute;
@@ -140,7 +158,7 @@ section {
 }
 
 /* ==========================================
-   5. EN-TÊTE ET NAVIGATION
+   6. EN-TÊTE, MENU ET BOUTON BURGER
    ========================================== */
 .header {
   position: sticky;   /* reste collé en haut */
@@ -148,14 +166,14 @@ section {
   z-index: 100;       /* passe au-dessus du reste */
   background-color: rgba(11, 15, 26, 0.8);  /* fond semi-transparent */
   backdrop-filter: blur(12px);              /* floute ce qui passe dessous */
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--bordure);
 }
 
 .header-contenu {
   display: flex;
   justify-content: space-between; /* logo à gauche, menu à droite */
   align-items: center;            /* centrés verticalement */
-  height: 72px;
+  height: var(--hauteur-header);
 }
 
 .logo {
@@ -195,8 +213,30 @@ section {
   color: var(--couleur-fond);
 }
 
+/* Bouton burger : caché sur ordinateur, visible sur mobile (section 19) */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.burger span {
+  display: block;
+  height: 2px;
+  background-color: var(--couleur-texte);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
 /* ==========================================
-   6. BOUTONS (réutilisables partout)
+   7. BOUTONS ET TEXTE EN DÉGRADÉ (réutilisables partout)
    ========================================== */
 .bouton {
   display: inline-block;
@@ -226,7 +266,6 @@ section {
   background-color: rgba(255, 255, 255, 0.05);
 }
 
-/* Texte en dégradé (réutilisable) */
 .texte-degrade {
   background: linear-gradient(90deg, var(--couleur-accent), var(--couleur-accent-2));
   -webkit-background-clip: text;
@@ -235,11 +274,43 @@ section {
 }
 
 /* ==========================================
-   7. SECTION ACCUEIL (HERO)
+   8. BLOCS : le style commun à toutes les « boîtes »
+   ========================================== */
+/* La virgule applique les mêmes règles à plusieurs classes */
+.carte,
+.chiffre,
+.projet,
+.temoignage,
+.formulaire {
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi);
+}
+
+/* ==========================================
+   9. TITRES DE SECTION (réutilisables)
+   ========================================== */
+.section-surtitre {
+  color: var(--couleur-accent-2);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;  /* MAJUSCULES automatiques */
+  letter-spacing: 2px;        /* lettres plus espacées */
+  margin-bottom: 12px;
+}
+
+.section-intro {
+  font-size: 18px;
+  max-width: 560px;
+  margin-bottom: 48px;
+}
+
+/* ==========================================
+   10. ACCUEIL (HERO)
    ========================================== */
 .hero {
-  min-height: calc(100vh - 72px);  /* hauteur de l'écran moins l'en-tête (secours) */
-  min-height: calc(100svh - 72px); /* svh : tient compte de la barre d'adresse mobile */
+  min-height: calc(100vh - var(--hauteur-header));  /* hauteur de l'écran moins l'en-tête (secours) */
+  min-height: calc(100svh - var(--hauteur-header)); /* svh : tient compte de la barre d'adresse mobile */
   display: flex;
   align-items: center;             /* contenu centré verticalement */
   padding: 0;                      /* le .container gère déjà les côtés */
@@ -277,25 +348,7 @@ section {
 }
 
 /* ==========================================
-   8. TITRES DE SECTION (réutilisables)
-   ========================================== */
-.section-surtitre {
-  color: var(--couleur-accent-2);
-  font-size: 14px;
-  font-weight: 600;
-  text-transform: uppercase;  /* MAJUSCULES automatiques */
-  letter-spacing: 2px;        /* lettres plus espacées */
-  margin-bottom: 12px;
-}
-
-.section-intro {
-  font-size: 18px;
-  max-width: 560px;
-  margin-bottom: 48px;
-}
-
-/* ==========================================
-   9. SERVICES : grille de cartes
+   11. SERVICES : grille de cartes
    ========================================== */
 .services-grille {
   display: grid;
@@ -304,9 +357,6 @@ section {
 }
 
 .carte {
-  background-color: var(--couleur-surface);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
   padding: 32px;
   transition: transform 0.3s, border-color 0.3s;
 }
@@ -334,7 +384,7 @@ section {
 }
 
 /* ==========================================
-   10. SECTION ALTERNÉE (fond plus clair)
+   12. SECTION ALTERNÉE (fond plus clair)
    ========================================== */
 .section-alternee {
   background-color: rgba(255, 255, 255, 0.02);
@@ -343,7 +393,7 @@ section {
 }
 
 /* ==========================================
-   11. À PROPOS
+   13. À PROPOS
    ========================================== */
 .a-propos-grille {
   display: grid;
@@ -376,9 +426,6 @@ section {
 }
 
 .chiffre {
-  background-color: var(--couleur-surface);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
   padding: 32px 24px;
   text-align: center;
 }
@@ -398,8 +445,9 @@ section {
 }
 
 /* ==========================================
-   12. RÉALISATIONS
+   14. RÉALISATIONS
    ========================================== */
+/* Grille partagée par les projets et les témoignages */
 .projets-grille,
 .temoignages-grille {
   display: grid;
@@ -408,9 +456,6 @@ section {
 }
 
 .projet {
-  background-color: var(--couleur-surface);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
   overflow: hidden;   /* coupe le visuel aux coins arrondis */
   transition: transform 0.3s, border-color 0.3s;
 }
@@ -453,12 +498,9 @@ section {
 }
 
 /* ==========================================
-   13. TÉMOIGNAGES
+   15. TÉMOIGNAGES
    ========================================== */
 .temoignage {
-  background-color: var(--couleur-surface);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
   padding: 32px;
   display: flex;
   flex-direction: column;   /* empile les éléments verticalement */
@@ -508,7 +550,7 @@ section {
 }
 
 /* ==========================================
-   14. CONTACT
+   16. CONTACT ET FORMULAIRE
    ========================================== */
 .contact-grille {
   display: grid;
@@ -549,9 +591,6 @@ a.contact-valeur:hover {
 
 /* Le formulaire */
 .formulaire {
-  background-color: var(--couleur-surface);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
   padding: 32px;
   display: flex;
   flex-direction: column;
@@ -607,11 +646,33 @@ a.contact-valeur:hover {
   font-size: 16px;
 }
 
+/* Messages d'erreur et de succès (ajoutés par le JavaScript) */
+.champ-erreur {
+  color: var(--couleur-erreur);
+  font-size: 14px;
+}
+
+.champ-erreur:empty {
+  display: none;             /* cachée tant qu'il n'y a pas d'erreur */
+}
+
+.champ .champ-invalide {
+  border-color: var(--couleur-erreur);
+}
+
+.formulaire-succes {
+  color: var(--couleur-texte);
+  background-color: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  border-radius: 8px;
+  padding: 16px;
+}
+
 /* ==========================================
-   15. PIED DE PAGE
+   17. PIED DE PAGE
    ========================================== */
 .footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--bordure);
   padding: 40px 0;
 }
 
@@ -643,30 +704,8 @@ a.contact-valeur:hover {
   font-size: 14px;
 }
 
-/* Erreurs et succès du formulaire */
-.champ-erreur {
-  color: #F87171;            /* rouge doux */
-  font-size: 14px;
-}
-
-.champ-erreur:empty {
-  display: none;             /* cachée tant qu'il n'y a pas d'erreur */
-}
-
-.champ .champ-invalide {
-  border-color: #F87171;
-}
-
-.formulaire-succes {
-  color: var(--couleur-texte);
-  background-color: rgba(34, 211, 238, 0.1);
-  border: 1px solid rgba(34, 211, 238, 0.4);
-  border-radius: 8px;
-  padding: 16px;
-}
-
 /* ==========================================
-   ANIMATIONS AU DÉFILEMENT
+   18. ANIMATIONS AU DÉFILEMENT
    ========================================== */
 .apparition {
   opacity: 0;
@@ -693,31 +732,7 @@ a.contact-valeur:hover {
 }
 
 /* ==========================================
-   16. BOUTON BURGER (caché sur ordinateur)
-   ========================================== */
-.burger {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 44px;
-  height: 44px;
-  padding: 10px;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-
-.burger span {
-  display: block;
-  height: 2px;
-  background-color: var(--couleur-texte);
-  border-radius: 2px;
-  transition: transform 0.3s, opacity 0.3s;
-}
-
-/* ==========================================
-   17. RESPONSIVE : tablettes et mobiles
+   19. RESPONSIVE : tablettes et mobiles
    ========================================== */
 @media (max-width: 900px) {
 
@@ -765,10 +780,10 @@ a.contact-valeur:hover {
     gap: 0;
     padding: 8px 24px 24px;
     background-color: rgba(11, 15, 26, 0.97);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--bordure);
   }
 
-  /* Quand le JavaScript ajoutera la classe "menu-ouvert" */
+  /* Quand le JavaScript ajoute la classe "menu-ouvert" */
   .menu.menu-ouvert {
     display: flex;
   }
