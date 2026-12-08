@@ -1,2 +1,12 @@
 # Fichier caché créé automatiquement par macOS
 .DS_Store
+
+# Outils installés par npm : on les réinstalle avec « npm install »
+node_modules/
+
+# Réglages locaux de l'outil Vercel
+.vercel/
+
+# Fichiers de secrets (clés API…) : ne JAMAIS les envoyer sur GitHub
+.env
+.env*.local

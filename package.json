@@ -1,0 +1,12 @@
+{
+  "name": "nova-digital",
+  "version": "1.0.0",
+  "description": "Site vitrine de l'agence fictive Nova Digital, avec un assistant IA",
+  "private": true,
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "devDependencies": {
+    "vercel": "^68.7.0"
+  }
+}
