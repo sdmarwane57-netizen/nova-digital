@@ -39,7 +39,8 @@ nova-digital/
 ├── js/
 │   └── main.js       → interactions (menu, formulaire, animations)
 ├── images/
-│   └── favicon.svg   → icône de l'onglet
+│   ├── favicon.svg   → icône de l'onglet
+│   └── apercu.jpg    → image affichée quand on partage le lien
 └── README.md
 ```
 
