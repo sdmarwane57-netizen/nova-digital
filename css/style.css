@@ -1,4 +1,24 @@
 /* ==========================================
+   0. POLICES : hébergées dans le projet (dossier fonts/)
+   ========================================== */
+/* Polices « variables » : un seul fichier contient plusieurs graisses */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;      /* de normal (400) à semi-gras (600) */
+  font-display: swap;        /* affiche le texte tout de suite, puis applique la police */
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500 700;      /* de moyen (500) à gras (700) */
+  font-display: swap;
+  src: url("../fonts/space-grotesk-latin.woff2") format("woff2");
+}
+
+/* ==========================================
    1. VARIABLES : les réglages du site
    ========================================== */
 :root {

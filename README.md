@@ -41,6 +41,7 @@ nova-digital/
 ├── images/
 │   ├── favicon.svg   → icône de l'onglet
 │   └── apercu.jpg    → image affichée quand on partage le lien
+├── fonts/            → polices Inter et Space Grotesk (format woff2)
 └── README.md
 ```
 
@@ -49,7 +50,8 @@ nova-digital/
 - **HTML5** sémantique
 - **CSS3** : variables, Flexbox, Grid, media queries, `clamp()`
 - **JavaScript** sans bibliothèque : événements, `classList`, `IntersectionObserver`
-- Polices **Space Grotesk** et **Inter** (Google Fonts)
+- Polices **Space Grotesk** et **Inter** (licence libre OFL), hébergées dans le projet :
+  aucune donnée de visiteur n'est envoyée à Google
 
 ## Lancer le site
 
