@@ -9,7 +9,7 @@
        et bande démo         16. Contact et formulaire
     6. En-tête et menu       17. Pied de page
     7. Boutons               18. Animations
-    8. Blocs (style commun)  19. Responsive
+    8. Blocs et icônes       19. Responsive
     9. Titres de section
    ========================================== */
 
@@ -274,7 +274,7 @@ section {
 }
 
 /* ==========================================
-   8. BLOCS : le style commun à toutes les « boîtes »
+   8. BLOCS ET ICÔNES : le style commun à toutes les « boîtes »
    ========================================== */
 /* La virgule applique les mêmes règles à plusieurs classes */
 .carte,
@@ -285,6 +285,17 @@ section {
   background-color: var(--couleur-surface);
   border: 1px solid var(--bordure);
   border-radius: var(--arrondi);
+}
+
+/* Les icônes SVG (dessinées au trait, collection Lucide) */
+.icone {
+  width: 28px;
+  height: 28px;
+  fill: none;                 /* pas de remplissage… */
+  stroke: currentColor;       /* …un trait de la couleur du texte (propriété color) */
+  stroke-width: 2;            /* épaisseur du trait */
+  stroke-linecap: round;      /* bouts de trait arrondis */
+  stroke-linejoin: round;     /* angles arrondis */
 }
 
 /* ==========================================
@@ -372,9 +383,9 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;   /* icône centrée dans son carré */
-  font-size: 28px;
   border-radius: 12px;
   background-color: rgba(139, 92, 246, 0.12);
+  color: var(--couleur-accent);   /* couleur de l'icône SVG */
   margin-bottom: 20px;
 }
 
@@ -470,7 +481,13 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 64px;
+}
+
+.projet-visuel .icone {
+  width: 64px;
+  height: 64px;
+  color: #FFFFFF;
+  stroke-width: 1.5;   /* trait plus fin sur une grande icône */
 }
 
 /* Un dégradé différent pour chaque projet */
@@ -569,6 +586,12 @@ section {
 .contact-infos .carte-icone {
   margin-bottom: 0;   /* annule la marge prévue pour les cartes */
   flex-shrink: 0;     /* l'icône ne rétrécit jamais */
+  color: var(--couleur-accent-2);   /* icônes de contact en cyan */
+}
+
+.contact-infos .icone {
+  width: 24px;
+  height: 24px;
 }
 
 .contact-label {

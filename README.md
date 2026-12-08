@@ -52,6 +52,13 @@ nova-digital/
 - **JavaScript** sans bibliothèque : événements, `classList`, `IntersectionObserver`
 - Polices **Space Grotesk** et **Inter** (licence libre OFL), hébergées dans le projet :
   aucune donnée de visiteur n'est envoyée à Google
+- Icônes SVG intégrées directement dans le HTML
+
+## Crédits
+
+- Icônes : [Lucide](https://lucide.dev), licence ISC,
+  © Lucide Icons and Contributors
+- Polices : Inter et Space Grotesk, licence SIL Open Font License (OFL)
 
 ## Lancer le site
 
