@@ -9,8 +9,8 @@
        et bande démo         16. Contact et formulaire
     6. En-tête et menu       17. Pied de page
     7. Boutons               18. Animations
-    8. Blocs et icônes       19. Responsive
-    9. Titres de section
+    8. Blocs et icônes       19. Pages légales
+    9. Titres de section     20. Responsive
    ========================================== */
 
 /* ==========================================
@@ -213,7 +213,7 @@ section {
   color: var(--couleur-fond);
 }
 
-/* Bouton burger : caché sur ordinateur, visible sur mobile (section 19) */
+/* Bouton burger : caché sur ordinateur, visible sur mobile (section 20) */
 .burger {
   display: none;
   flex-direction: column;
@@ -727,6 +727,17 @@ a.contact-valeur:hover {
   font-size: 14px;
 }
 
+/* Liens vers les pages légales, sous le copyright */
+.footer-copyright a {
+  color: var(--couleur-texte-doux);
+  text-decoration: underline;
+  transition: color 0.3s;
+}
+
+.footer-copyright a:hover {
+  color: var(--couleur-texte);
+}
+
 /* ==========================================
    18. ANIMATIONS AU DÉFILEMENT
    ========================================== */
@@ -755,7 +766,77 @@ a.contact-valeur:hover {
 }
 
 /* ==========================================
-   19. RESPONSIVE : tablettes et mobiles
+   19. PAGES LÉGALES (mentions légales, confidentialité)
+   ========================================== */
+/* Lien « Retour au site » dans l'en-tête simplifié */
+.lien-retour {
+  color: var(--couleur-texte-doux);
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.lien-retour:hover {
+  color: var(--couleur-texte);
+}
+
+/* Le texte des pages légales : une colonne étroite, facile à lire */
+.page-legale .container {
+  max-width: 800px;
+}
+
+.page-legale {
+  padding: 64px 0 var(--espace-section);
+}
+
+.page-legale h1 {
+  font-size: clamp(32px, 5vw, 44px);
+  margin-bottom: 24px;
+}
+
+.page-legale h2 {
+  font-size: 22px;
+  margin: 40px 0 12px;
+}
+
+.page-legale p,
+.page-legale li {
+  margin-bottom: 8px;
+}
+
+.page-legale ul {
+  list-style: disc;        /* on remet les puces pour ces listes */
+  padding-left: 24px;
+  color: var(--couleur-texte-doux);
+}
+
+.page-legale a {
+  text-decoration: underline;
+}
+
+/* Encadré qui rappelle que c'est un modèle */
+.note-modele {
+  padding: 16px 20px;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 8px;
+  background-color: rgba(139, 92, 246, 0.08);
+}
+
+/* Les informations à compléter, surlignées en jaune */
+.a-completer {
+  color: #FBBF24;
+  background-color: rgba(251, 191, 36, 0.12);
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+.date-maj {
+  margin-top: 40px;
+  font-size: 14px;
+}
+
+/* ==========================================
+   20. RESPONSIVE : tablettes et mobiles
    ========================================== */
 @media (max-width: 900px) {
 

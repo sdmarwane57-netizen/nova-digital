@@ -34,6 +34,8 @@ Un site d'une seule page au design sombre « tech », avec des accents violet et
 ```
 nova-digital/
 ├── index.html        → contenu et structure de la page
+├── mentions-legales.html  → mentions légales (modèle à compléter)
+├── confidentialite.html   → politique de confidentialité (modèle à compléter)
 ├── css/
 │   └── style.css     → apparence (variables, mise en page, responsive)
 ├── js/
