@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Site vitrine de l'agence fictive Nova Digital, avec un assistant IA",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "vercel dev"
   },
