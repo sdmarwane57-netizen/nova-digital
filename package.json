@@ -9,5 +9,8 @@
   },
   "devDependencies": {
     "vercel": "^68.7.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0"
   }
 }

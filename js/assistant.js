@@ -14,6 +14,11 @@ const formulaireAssistant = document.querySelector(".assistant-formulaire");
 const champQuestion = document.querySelector("#assistant-question");
 const boutonEnvoyer = document.querySelector(".assistant-envoyer");
 
+// La « mémoire » de la conversation : la liste des échanges réussis.
+// On l'envoie au serveur pour que l'assistant comprenne « et pour une boutique ? »
+// Exemple : [{ role: "user", contenu: "Bonjour" }, { role: "assistant", contenu: "Bonjour !…" }]
+const historique = [];
+
 
 // ==========================================
 // OUVRIR ET FERMER LE PANNEAU
@@ -110,7 +115,8 @@ async function demanderReponse(question) {
     const reponse = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: question })
+      // On envoie la question ET les 6 derniers messages de la conversation
+      body: JSON.stringify({ question: question, historique: historique.slice(-6) })
     });
     const donnees = await reponse.json();
 
@@ -152,6 +158,12 @@ formulaireAssistant.addEventListener("submit", async function (evenement) {
   // 4. On remplace les petits points par la réponse
   attente.remove();
   ajouterMessage(resultat.texte, resultat.type);
+
+  // 5. Si tout s'est bien passé, on garde l'échange en mémoire
+  if (resultat.type === "assistant") {
+    historique.push({ role: "user", contenu: question });
+    historique.push({ role: "assistant", contenu: resultat.texte });
+  }
   activerSaisie(true);
   champQuestion.focus();
 });
