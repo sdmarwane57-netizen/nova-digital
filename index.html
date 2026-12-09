@@ -394,7 +394,7 @@
       <div class="assistant-entete">
         <div>
           <p class="assistant-titre" id="assistant-titre">Assistant Nova</p>
-          <p class="assistant-statut">IA · démo</p>
+          <p class="assistant-statut">Assistant automatique · démo</p>
         </div>
         <button class="assistant-fermer" type="button" aria-label="Fermer l'assistant">
           <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><!-- Lucide : x -->
@@ -405,10 +405,17 @@
       </div>
 
       <!-- role="log" + aria-live : les lecteurs d'écran annoncent chaque nouveau message -->
+      <!-- ⚖️ Transparence : le visiteur doit savoir QUI lui répond, dès le premier message.
+           Si le mode Claude est activé (vraie clé API), l'AI Act européen (article 50) impose
+           d'annoncer une IA. Remplacer alors le texte d'accueil par :
+           « Bonjour ! Je suis l'assistant virtuel de Nova Digital : une intelligence
+           artificielle (IA), pas un humain. Posez-moi vos questions… »
+           et la mention plus bas par : « Réponses générées par une IA… » -->
       <div class="assistant-messages" role="log" aria-live="polite">
         <p class="message message-assistant">
-          Bonjour ! Je suis l'assistant virtuel de Nova Digital : une intelligence
-          artificielle, pas un humain. Posez-moi vos questions sur nos services,
+          Bonjour ! Je suis l'assistant virtuel de Nova Digital : un programme
+          automatique, pas un humain. Sur ce site de démonstration, mes réponses
+          sont préparées à l'avance. Posez-moi vos questions sur nos services,
           nos tarifs ou notre façon de travailler.
         </p>
       </div>
@@ -425,7 +432,11 @@
         </button>
       </form>
 
-      <p class="assistant-mention">Réponses générées par une IA : elles peuvent contenir des erreurs.</p>
+      <p class="assistant-mention">
+        Réponses automatiques, qui peuvent contenir des erreurs.
+        N'indiquez pas d'informations personnelles.
+        <a href="confidentialite.html#assistant">Confidentialité</a>
+      </p>
     </div>
 
     <button class="assistant-bouton" type="button" aria-label="Ouvrir l'assistant"

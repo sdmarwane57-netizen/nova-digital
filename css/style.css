@@ -996,6 +996,16 @@ a.contact-valeur:hover {
   text-align: center;
 }
 
+.assistant-mention a {
+  color: var(--couleur-texte-doux);
+  text-decoration: underline;
+  transition: color 0.3s;
+}
+
+.assistant-mention a:hover {
+  color: var(--couleur-accent-2);
+}
+
 /* Petits écrans : le panneau prend toute la largeur */
 @media (max-width: 480px) {
   .assistant-bouton {
