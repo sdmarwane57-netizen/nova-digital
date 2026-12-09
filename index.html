@@ -385,6 +385,59 @@
     </div>
   </footer>
 
+  <!-- ASSISTANT IA : panneau de discussion + bouton rond en bas à droite -->
+  <div class="assistant">
+
+    <div class="assistant-panneau" id="assistant-panneau" role="dialog"
+         aria-labelledby="assistant-titre" hidden>
+
+      <div class="assistant-entete">
+        <div>
+          <p class="assistant-titre" id="assistant-titre">Assistant Nova</p>
+          <p class="assistant-statut">IA · démo</p>
+        </div>
+        <button class="assistant-fermer" type="button" aria-label="Fermer l'assistant">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><!-- Lucide : x -->
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- role="log" + aria-live : les lecteurs d'écran annoncent chaque nouveau message -->
+      <div class="assistant-messages" role="log" aria-live="polite">
+        <p class="message message-assistant">
+          Bonjour ! Je suis l'assistant virtuel de Nova Digital : une intelligence
+          artificielle, pas un humain. Posez-moi vos questions sur nos services,
+          nos tarifs ou notre façon de travailler.
+        </p>
+      </div>
+
+      <form class="assistant-formulaire">
+        <label for="assistant-question" class="visuellement-cache">Votre question</label>
+        <input type="text" id="assistant-question" maxlength="500"
+               placeholder="Votre question…" autocomplete="off">
+        <button class="assistant-envoyer" type="submit" aria-label="Envoyer la question">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><!-- Lucide : send -->
+            <path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/>
+            <path d="M20.7 3.3 9.34 14.66"/>
+          </svg>
+        </button>
+      </form>
+
+      <p class="assistant-mention">Réponses générées par une IA : elles peuvent contenir des erreurs.</p>
+    </div>
+
+    <button class="assistant-bouton" type="button" aria-label="Ouvrir l'assistant"
+            aria-expanded="false" aria-controls="assistant-panneau">
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><!-- Lucide : message-circle -->
+        <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>
+      </svg>
+    </button>
+
+  </div>
+
   <script src="js/main.js"></script>
+  <script src="js/assistant.js"></script>
 </body>
 </html>
