@@ -69,19 +69,73 @@ export async function POST(requete) {
 
   // 3. On choisit le mode
   // process.env = les « variables d'environnement » : des réglages secrets rangés sur le serveur
-  if (!process.env.ANTHROPIC_API_KEY) {
-    // 🧩 Pas de clé : mode simulation (gratuit)
-    return Response.json({ reponse: repondreEnSimulation(question.trim()), mode: "simulation" });
-  }
+  const modeClaude = Boolean(process.env.ANTHROPIC_API_KEY);
+  const morceaux = modeClaude
+    ? repondreAvecClaude(nettoyerHistorique(donnees.historique), question.trim())  // 🤖 une clé existe
+    : repondreEnSimulation(question.trim());                                       // 🧩 pas de clé : gratuit
 
-  // 🤖 Une clé existe : on demande à Claude
+  // 4. On attend le PREMIER morceau avant de répondre.
+  // Si Claude refuse dès le départ (clé invalide, panne…), on peut encore
+  // envoyer un vrai message d'erreur, avec son code.
+  let premier;
   try {
-    const historique = nettoyerHistorique(donnees.historique);
-    const reponse = await repondreAvecClaude(historique, question.trim());
-    return Response.json({ reponse: reponse, mode: "claude" });
+    premier = await morceaux.next();
   } catch (probleme) {
     // Le détail va dans les journaux de Vercel (visibles par toi seul), jamais au visiteur
-    console.error("Erreur Claude :", probleme?.status, probleme?.message);
+    console.error("Erreur de l'assistant :", probleme?.status, probleme?.message);
     return erreur("L'assistant est momentanément indisponible. Réessayez dans un instant.", 503);
   }
+
+  // 5. On répond avec un FLUX : le navigateur reçoit les morceaux un par un
+  return reponseEnFlux(premier, morceaux, modeClaude ? "claude" : "simulation");
+}
+
+// Transforme les morceaux de texte en un flux (ReadableStream) envoyé au navigateur
+function reponseEnFlux(premier, morceaux, mode) {
+  const encodeur = new TextEncoder();   // transforme le texte en octets, le format qui circule sur Internet
+  let annule = false;                   // devient true si le visiteur ferme la page
+
+  const flux = new ReadableStream({
+    // Au démarrage : on envoie le premier morceau, déjà reçu
+    start(controleur) {
+      if (premier.done) {
+        controleur.close();
+      } else {
+        controleur.enqueue(encodeur.encode(premier.value));
+      }
+    },
+    // À chaque fois que le navigateur est prêt à recevoir la suite
+    async pull(controleur) {
+      try {
+        const suivant = await morceaux.next();
+        if (annule) {
+          return;                                   // plus personne n'écoute : on s'arrête là
+        }
+        if (suivant.done) {
+          controleur.close();                       // fin de la réponse
+        } else {
+          controleur.enqueue(encodeur.encode(suivant.value));
+        }
+      } catch (probleme) {
+        if (annule) {
+          return;
+        }
+        // Coupure au milieu : le navigateur verra que le flux s'est interrompu
+        console.error("Réponse interrompue :", probleme?.status, probleme?.message);
+        controleur.error(probleme);
+      }
+    },
+    // Si le visiteur ferme la page : on arrête de produire (et de payer !) la suite
+    cancel() {
+      annule = true;
+      morceaux.return();
+    }
+  });
+
+  return new Response(flux, {
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "X-Assistant-Mode": mode
+    }
+  });
 }

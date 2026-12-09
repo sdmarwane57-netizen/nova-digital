@@ -71,7 +71,12 @@ function ajouterMessage(texte, type) {
   // (innerHTML, lui, l'exécuterait : c'est la faille appelée « XSS ».)
   message.textContent = texte;
   zoneMessages.append(message);
-  // On fait défiler jusqu'en bas pour voir le dernier message
+  defilerEnBas();
+  return message;   // on renvoie la bulle : le streaming la remplira petit à petit
+}
+
+// Fait défiler jusqu'en bas pour voir le dernier message
+function defilerEnBas() {
   zoneMessages.scrollTop = zoneMessages.scrollHeight;
 }
 
@@ -94,7 +99,7 @@ function afficherAttente() {
   }
 
   zoneMessages.append(attente);
-  zoneMessages.scrollTop = zoneMessages.scrollHeight;
+  defilerEnBas();
   return attente;
 }
 
@@ -109,30 +114,93 @@ function activerSaisie(actif) {
 // ENVOYER UNE QUESTION AU SERVEUR
 // ==========================================
 
-// Demande une réponse à /api/chat. Renvoie toujours { texte, type }, même en cas de problème.
-async function demanderReponse(question) {
+const MESSAGE_INJOIGNABLE =
+  "Désolé, je n'arrive pas à joindre le serveur pour le moment. Réessayez dans un instant.";
+
+// Demande une réponse à /api/chat et l'affiche AU FUR ET À MESURE (streaming).
+// Renvoie le texte complet si tout s'est bien passé, sinon null.
+async function recevoirReponse(question, attente) {
+
+  // 1. On envoie la question ET les 6 derniers messages de la conversation
+  let reponse;
   try {
-    const reponse = await fetch("/api/chat", {
+    reponse = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      // On envoie la question ET les 6 derniers messages de la conversation
       body: JSON.stringify({ question: question, historique: historique.slice(-6) })
     });
-    const donnees = await reponse.json();
-
-    if (reponse.ok) {
-      return { texte: donnees.reponse, type: "assistant" };
-    }
-    // Le serveur a refusé (erreur 400…) : on affiche sa raison
-    return { texte: donnees.erreur || "Désolé, une erreur est survenue.", type: "erreur" };
-
   } catch {
-    // Serveur injoignable, Internet coupé, ou réponse qui n'est pas du JSON
-    return {
-      texte: "Désolé, je n'arrive pas à joindre le serveur pour le moment. Réessayez dans un instant.",
-      type: "erreur"
-    };
+    // Serveur injoignable ou Internet coupé
+    attente.remove();
+    ajouterMessage(MESSAGE_INJOIGNABLE, "erreur");
+    return null;
   }
+
+  // 2. Le serveur a refusé (erreur 400, 503…) : il explique pourquoi en JSON
+  if (!reponse.ok) {
+    let texteErreur = MESSAGE_INJOIGNABLE;
+    try {
+      const donnees = await reponse.json();
+      texteErreur = donnees.erreur || texteErreur;
+    } catch {
+      // Ce n'était pas du JSON (par exemple une page « 404 » en HTML) : on garde le message gentil
+    }
+    attente.remove();
+    ajouterMessage(texteErreur, "erreur");
+    return null;
+  }
+
+  // Une réponse « OK » qui n'est pas notre flux de texte (une page HTML par exemple) : on se méfie
+  if (!reponse.headers.get("Content-Type")?.startsWith("text/plain")) {
+    attente.remove();
+    ajouterMessage(MESSAGE_INJOIGNABLE, "erreur");
+    return null;
+  }
+
+  // 3. On lit le flux, morceau par morceau
+  const lecteur = reponse.body.getReader();   // le « lecteur » qui reçoit les morceaux
+  const decodeur = new TextDecoder();          // transforme les octets reçus en texte
+  let texte = "";
+  let bulle = null;
+
+  try {
+    while (true) {
+      const { value, done } = await lecteur.read();   // attend le morceau suivant
+      if (done) {
+        texte += decodeur.decode();                   // vide les derniers octets en attente
+        if (bulle !== null) {
+          bulle.textContent = texte;
+        }
+        break;                                        // le serveur a tout envoyé
+      }
+      texte += decodeur.decode(value, { stream: true });
+
+      // Au premier morceau, la bulle remplace les petits points
+      if (bulle === null) {
+        attente.remove();
+        bulle = ajouterMessage("", "assistant");
+      }
+      bulle.textContent = texte;   // toujours textContent : protégé contre le XSS
+      defilerEnBas();
+    }
+  } catch {
+    // Coupure au milieu de la réponse
+    if (bulle === null) {
+      attente.remove();
+      ajouterMessage(MESSAGE_INJOIGNABLE, "erreur");
+    } else {
+      bulle.textContent = texte.trimEnd() + " (réponse interrompue)";
+    }
+    return null;
+  }
+
+  // Le flux est terminé sans aucun texte : c'est anormal
+  if (bulle === null) {
+    attente.remove();
+    ajouterMessage(MESSAGE_INJOIGNABLE, "erreur");
+    return null;
+  }
+  return texte;
 }
 
 // Quand on envoie le formulaire (bouton ➤ ou touche Entrée)
@@ -148,21 +216,23 @@ formulaireAssistant.addEventListener("submit", async function (evenement) {
   ajouterMessage(question, "utilisateur");
   champQuestion.value = "";
 
-  // 2. On bloque la saisie et on montre les petits points
+  // 2. On bloque la saisie et on montre les petits points.
+  // aria-busy = « je suis occupé » : les lecteurs d'écran attendent la fin
+  // au lieu d'annoncer chaque mot (sinon ils bégaieraient pendant le streaming)
   activerSaisie(false);
+  zoneMessages.setAttribute("aria-busy", "true");
   const attente = afficherAttente();
 
-  // 3. On attend la réponse du serveur
-  const resultat = await demanderReponse(question);
+  // 3. On reçoit la réponse, qui s'affiche au fur et à mesure
+  const reponseComplete = await recevoirReponse(question, attente);
 
-  // 4. On remplace les petits points par la réponse
-  attente.remove();
-  ajouterMessage(resultat.texte, resultat.type);
+  // 4. Terminé : les lecteurs d'écran peuvent lire la réponse en entier
+  zoneMessages.setAttribute("aria-busy", "false");
 
   // 5. Si tout s'est bien passé, on garde l'échange en mémoire
-  if (resultat.type === "assistant") {
+  if (reponseComplete !== null) {
     historique.push({ role: "user", contenu: question });
-    historique.push({ role: "assistant", contenu: resultat.texte });
+    historique.push({ role: "assistant", contenu: reponseComplete });
   }
   activerSaisie(true);
   champQuestion.focus();
