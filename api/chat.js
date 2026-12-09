@@ -6,6 +6,7 @@
 
 import { repondreEnSimulation } from "../lib/simulation.js";
 import { repondreAvecClaude } from "../lib/claude.js";
+import { origineAutorisee, adresseIP, secondesAAttendre, TAILLE_MAX_ENVOI } from "../lib/limites.js";
 
 // Longueur maximale d'une question (protège le serveur des messages géants)
 const LONGUEUR_MAX = 500;
@@ -44,10 +45,37 @@ function nettoyerHistorique(historique) {
 // « export » la rend visible pour Vercel, qui l'appelle à chaque requête.
 export async function POST(requete) {
 
+  // 0. LES PROTECTIONS (chapitre 6), de la moins coûteuse à la plus coûteuse
+
+  // 0a. La demande vient-elle bien de notre site ?
+  if (!origineAutorisee(requete)) {
+    return erreur("Cette demande ne vient pas du site Nova Digital.", 403);
+  }
+
+  // 0b. Ce visiteur pose-t-il trop de questions ?
+  const attente = secondesAAttendre(adresseIP(requete));
+  if (attente > 0) {
+    const reponse = erreur(
+      "Vous posez beaucoup de questions ! Patientez " + attente + " secondes avant de recommencer.",
+      429
+    );
+    reponse.headers.set("Retry-After", String(attente));   // le délai, lisible par les programmes
+    return reponse;
+  }
+
+  // 0c. L'envoi est-il trop gros ? (on regarde d'abord la taille annoncée, puis la taille réelle)
+  if (Number(requete.headers.get("content-length")) > TAILLE_MAX_ENVOI) {
+    return erreur("Le message envoyé est trop volumineux.", 413);
+  }
+  const texteRecu = await requete.text();
+  if (texteRecu.length > TAILLE_MAX_ENVOI) {
+    return erreur("Le message envoyé est trop volumineux.", 413);
+  }
+
   // 1. On déballe le JSON reçu (et on gère le cas où ce n'est pas du JSON)
   let donnees;
   try {
-    donnees = await requete.json();
+    donnees = JSON.parse(texteRecu);
   } catch {
     return erreur("Le message doit être envoyé au format JSON.", 400);
   }
