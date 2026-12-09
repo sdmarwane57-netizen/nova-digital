@@ -28,7 +28,12 @@ export async function POST(requete) {
   // « ?. » : si donnees est vide (null), on obtient undefined au lieu d'un plantage
   const question = donnees?.question;
 
-  if (typeof question !== "string" || question.trim() === "") {
+  // Deux vérifications séparées : chaque refus donne sa vraie raison
+  if (typeof question !== "string") {
+    return erreur("La question doit être du texte.", 400);
+  }
+
+  if (question.trim() === "") {
     return erreur("La question est vide.", 400);
   }
 
