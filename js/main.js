@@ -65,11 +65,13 @@ document.addEventListener("click", function (evenement) {
 
 
 // ==========================================
-// FORMULAIRE DE CONTACT : vérification
+// FORMULAIRE DE CONTACT : vérification puis envoi au serveur
 // ==========================================
 
 const formulaire = document.querySelector(".formulaire");
 const messageSucces = document.querySelector(".formulaire-succes");
+const messageEchec = document.querySelector(".formulaire-echec");
+const boutonFormulaire = formulaire.querySelector('button[type="submit"]');
 
 // Affiche un message d'erreur sous un champ
 function afficherErreur(champ, message) {
@@ -100,7 +102,7 @@ function emailValide(email) {
 }
 
 // Quand on clique sur "Envoyer"
-formulaire.addEventListener("submit", function (evenement) {
+formulaire.addEventListener("submit", async function (evenement) {
   evenement.preventDefault();   // empêche le rechargement de la page
 
   const nom = document.querySelector("#nom");
@@ -132,13 +134,50 @@ formulaire.addEventListener("submit", function (evenement) {
     effacerErreur(message);
   }
 
-  // Résultat
-  if (formulaireValide) {
-    messageSucces.hidden = false;   // affiche le message de succès
-    formulaire.reset();             // vide les champs
-  } else {
-    messageSucces.hidden = true;
+  // On cache les anciens messages de résultat
+  messageSucces.hidden = true;
+  messageEchec.hidden = true;
+
+  // S'il y a une erreur, on s'arrête là : rien n'est envoyé
+  if (!formulaireValide) {
+    return;
   }
+
+  // Tout est bon : on envoie au serveur (/api/contact)
+  boutonFormulaire.disabled = true;               // évite les doubles clics
+  boutonFormulaire.textContent = "Envoi…";
+
+  try {
+    const reponse = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        nom: nom.value,
+        email: email.value,
+        sujet: document.querySelector("#sujet").value,
+        message: message.value,
+        site_web: document.querySelector("#site-web").value   // le pot de miel 🍯
+      })
+    });
+    const donnees = await reponse.json();
+
+    if (reponse.ok) {
+      messageSucces.textContent = donnees.message;   // le texte vient du serveur
+      messageSucces.hidden = false;
+      formulaire.reset();                            // on ne vide les champs QU'EN cas de succès
+    } else {
+      messageEchec.textContent = donnees.erreur || "Désolé, une erreur est survenue.";
+      messageEchec.hidden = false;                   // les champs restent remplis
+    }
+  } catch {
+    // Serveur injoignable, Internet coupé, ou réponse qui n'est pas du JSON
+    messageEchec.textContent = "Désolé, le message n'a pas pu être envoyé. " +
+      "Vérifiez votre connexion et réessayez, ou écrivez-nous directement par email.";
+    messageEchec.hidden = false;
+  }
+
+  boutonFormulaire.disabled = false;
+  boutonFormulaire.textContent = "Envoyer le message";
 });
 
 
