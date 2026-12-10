@@ -11,7 +11,8 @@
     7. Boutons               18. Animations
     8. Blocs et icônes       19. Assistant IA
     9. Titres de section     20. Pages légales
-                             21. Responsive
+                             21. Page 404
+                             22. Responsive
    ========================================== */
 
 /* ==========================================
@@ -214,7 +215,7 @@ section {
   color: var(--couleur-fond);
 }
 
-/* Bouton burger : caché sur ordinateur, visible sur mobile (section 21) */
+/* Bouton burger : caché sur ordinateur, visible sur mobile (section 22) */
 .burger {
   display: none;
   flex-direction: column;
@@ -1125,7 +1126,58 @@ a.contact-valeur:hover {
 }
 
 /* ==========================================
-   21. RESPONSIVE : tablettes et mobiles
+   21. PAGE 404 (page introuvable)
+   La page réutilise .hero (fond lumineux, hauteur, centrage),
+   .texte-degrade et les boutons : on n'ajoute que le strict nécessaire.
+   ========================================== */
+.page-404 {
+  text-align: center;
+}
+
+.page-404-contenu {
+  max-width: 720px;
+  animation: entree-404 0.8s ease both;   /* une seule animation, discrète */
+}
+
+/* Le grand « 404 » : taille fluide, de 96px (mobile) à 200px (grand écran) */
+.page-404-code {
+  font-family: var(--police-titres);
+  font-size: clamp(96px, 22vw, 200px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin-bottom: 16px;
+}
+
+.page-404-titre {
+  font-size: clamp(28px, 5vw, 44px);
+  margin-bottom: 20px;
+}
+
+.page-404-texte {
+  font-size: 18px;
+  max-width: 560px;
+  margin: 0 auto 40px;          /* « auto » à gauche et à droite : centré */
+}
+
+.page-404 .hero-boutons {
+  justify-content: center;
+}
+
+@keyframes entree-404 {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Pas d'animation si la personne a demandé à réduire les mouvements */
+@media (prefers-reduced-motion: reduce) {
+  .page-404-contenu {
+    animation: none;
+  }
+}
+
+/* ==========================================
+   22. RESPONSIVE : tablettes et mobiles
    ========================================== */
 @media (max-width: 900px) {
 
