@@ -6,7 +6,7 @@
 
 import { repondreEnSimulation } from "../lib/simulation.js";
 import { repondreAvecClaude } from "../lib/claude.js";
-import { origineAutorisee, adresseIP, secondesAAttendre, TAILLE_MAX_ENVOI } from "../lib/limites.js";
+import { origineAutorisee, adresseIP, attenteAssistant, TAILLE_MAX_ENVOI } from "../lib/limites.js";
 
 // Longueur maximale d'une question (protège le serveur des messages géants)
 const LONGUEUR_MAX = 500;
@@ -53,7 +53,7 @@ export async function POST(requete) {
   }
 
   // 0b. Ce visiteur pose-t-il trop de questions ?
-  const attente = secondesAAttendre(adresseIP(requete));
+  const attente = attenteAssistant(adresseIP(requete));
   if (attente > 0) {
     const reponse = erreur(
       "Vous posez beaucoup de questions ! Patientez " + attente + " secondes avant de recommencer.",

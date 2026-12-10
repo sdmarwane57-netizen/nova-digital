@@ -692,6 +692,30 @@ a.contact-valeur:hover {
   padding: 16px;
 }
 
+/* Problème d'envoi (serveur injoignable, trop de messages…) */
+.formulaire-echec {
+  color: var(--couleur-erreur);
+  background-color: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+/* Bouton pendant l'envoi */
+.formulaire button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* 🍯 Pot de miel : sorti de l'écran (et non « display: none », que certains robots savent repérer) */
+.pot-de-miel {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* ==========================================
    17. PIED DE PAGE
    ========================================== */
